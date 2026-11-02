@@ -1,0 +1,19 @@
+name: desp-ut2-01
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: desp-ut2-01-web
+    ports:
+      - "8201:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./src:/var/www/html
+    depends_on:
+      - php
+
+  php:
+    image: php:8.2-fpm
+    container_name: desp-ut2-01-php
+    volumes:
+      - ./src:/var/www/html

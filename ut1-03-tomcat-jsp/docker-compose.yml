@@ -1,0 +1,11 @@
+name: desp-ut1-03
+
+services:
+  web:
+    image: tomcat:10.1-jdk17-corretto
+    container_name: desp-ut1-03-web
+  
+    ports:
+      - "8103:8080"
+    volumes:
+      - ./src:/usr/local/tomcat/webapps

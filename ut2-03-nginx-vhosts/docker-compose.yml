@@ -1,0 +1,11 @@
+name: desp-ut2-03
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: desp-ut2-03-web
+    ports:
+      - "8203:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./src:/var/www/html

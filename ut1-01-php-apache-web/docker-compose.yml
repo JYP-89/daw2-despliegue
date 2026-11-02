@@ -1,0 +1,11 @@
+name: desp-ut1-01
+
+services:
+  web:
+    image: php:8.2-apache
+    container_name: desp-ut1-01-web
+    restart: always
+    ports:
+      - "8101:80"
+    volumes:
+      - ./src:/var/www/html
