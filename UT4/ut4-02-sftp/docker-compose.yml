@@ -1,0 +1,12 @@
+name: desp-ut4-02
+
+services:
+  sftp:
+    image: atmoz/sftp
+    container_name: desp-ut4-02-sftp
+    ports:
+      - "2222:22"                  # SFTP va por SSH: un solo puerto, sin modo pasivo
+    volumes:
+      - ./data:/home/${SFTP_USER}/upload
+    # Formato de atmoz/sftp -> usuario:contraseña:UID:GID
+    command: ${SFTP_USER}:${SFTP_PASS}:${SFTP_UID}:${SFTP_GID}

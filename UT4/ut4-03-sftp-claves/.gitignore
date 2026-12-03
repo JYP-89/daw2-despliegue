@@ -1,0 +1,10 @@
+# Secretos: se sube .env.example, nunca .env
+.env
+
+# Claves SSH: la privada es tu identidad; nunca se sube. Se sube solo la carpeta vacía
+keys/*
+!keys/.gitkeep
+
+# Ficheros subidos por SFTP: se sube solo la carpeta vacía
+data/*
+!data/.gitkeep

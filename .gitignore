@@ -1,14 +1,29 @@
-# --- Secretos ---
+# Este repo es la propia carpeta local de la asignatura: aquí se excluye
+# todo lo que no sea código de las prácticas.
+
+# --- Secretos (se sube .env.example, nunca .env) ---
 .env
 .htpasswd
 *.key
 *.crt
+# Claves SSH (UT4-03): la privada nunca sale del equipo
+id_rsa*
+id_ed25519*
+*.ppk
 
-# --- WordPress: lo genera la imagen al arrancar ---
-code/
-
-# --- Capturas para la documentación ---
+# --- Documentación de las tareas: se queda en local ---
+Documentación/
+docs/
+*.pdf
+*.docx
 Capturas*/
+
+# --- Fuera de las prácticas ---
+plantilla-examen/
+
+# --- Generado al ejecutar ---
+# WordPress: lo copia la imagen al arrancar
+code/
 
 # --- Temporales y sistema operativo ---
 *.log

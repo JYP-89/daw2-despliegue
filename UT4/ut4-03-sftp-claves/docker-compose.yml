@@ -1,0 +1,15 @@
+name: desp-ut4-03
+
+services:
+  sftp:
+    image: atmoz/sftp
+    container_name: desp-ut4-03-sftp
+    ports:
+      - "${SFTP_PORT}:22"          # puerto en .env para el ejercicio de cambiarlo
+    volumes:
+      - ./data:/home/${SFTP_USER}/upload
+      # Carpeta con una .pub por equipo autorizado. Al arrancar, la imagen las junta todas
+      # en .ssh/authorized_keys con los permisos que exige SSH
+      - ./keys/authorized_keys:/home/${SFTP_USER}/.ssh/keys:ro
+    # usuario:contraseña:UID:GID -> contraseña vacía: solo se entra con clave
+    command: ${SFTP_USER}::${SFTP_UID}:${SFTP_GID}

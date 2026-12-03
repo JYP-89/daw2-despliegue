@@ -1,0 +1,18 @@
+name: desp-ut4-01
+
+services:
+  ftp:
+    image: garethflowers/ftp-server
+    container_name: desp-ut4-01-ftp
+    restart: unless-stopped
+    ports:
+      - "2121:21"                  # canal de control
+      - "40000-40009:40000-40009"  # canales de datos (modo pasivo)
+    environment:
+      FTP_USER: ${FTP_USER}
+      FTP_PASS: ${FTP_PASS}
+      PUBLIC_IP: ${PUBLICHOST}     # IP que se anuncia al cliente en modo pasivo
+      UID: ${FTP_UID}              # tu UID en el host (id -u): los ficheros de datos_ftp serán tuyos
+      GID: ${FTP_GID}              # tu GID en el host (id -g)
+    volumes:
+      - ./datos_ftp:/home/${FTP_USER}

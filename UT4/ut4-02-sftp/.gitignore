@@ -1,0 +1,6 @@
+# Secretos: se sube .env.example, nunca .env
+.env
+
+# Ficheros subidos por SFTP: se sube solo la carpeta vacía
+data/*
+!data/.gitkeep
